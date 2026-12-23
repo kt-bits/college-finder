@@ -334,7 +334,7 @@
   /* One line that says who the student is. The long form opens under it only when it is needed. */
   let open = null, every = false; const MINE = { BEST: 1, RESULTS: 1, LIST: 1 }, ask1 = k => $('#' + k).closest('label').querySelector('span').textContent;
   function showYou(p) {
-    const [h, l] = PAGES[tab] || PAGES.BEST, done = [...JEE, ...OWN].filter(k => p[k]); $('#title').textContent = h; $('#lead').textContent = l; document.title = `${h} | College Finder`;
+    const [h, l] = PAGES[tab] || PAGES.BEST, done = [...JEE, ...OWN].filter(k => p[k]); $('#title').textContent = h; $('#lead').textContent = l; document.title = `${h} | RankReach`;
     if (open === null) open = !done.length; const show = !!MINE[tab]; $('#you').hidden = !show; $('#me').hidden = !show || !open; $('#change').textContent = open ? 'Close' : 'Change'; $('#change').setAttribute('aria-expanded', open);
     $('#youis').innerHTML = done.length ? `<b>${esc($('#cat').selectedOptions[0]?.textContent || 'General')}, ${esc(($('#sex').selectedOptions[0]?.textContent || 'gender not given').toLowerCase())}, ${esc(p.home || 'no state chosen')}.</b> ${done.map(k => `${esc(ask1(k))} ${num(p[k])}`).join(', ')}.` : '<b>Tell us about yourself and your exams to see your colleges.</b>';
     document.querySelectorAll('[data-st]').forEach(e => { const k = e.querySelector('input').id; e.hidden = !every && !p[k] && ![p.home, p.lives].includes(e.dataset.st); }); $('#allstates').hidden = every;

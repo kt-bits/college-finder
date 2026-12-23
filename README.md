@@ -1,4 +1,4 @@
-# College Finder
+# RankReach
 
 Shows which engineering colleges in India a student's rank can reach, with the chance at each seat, the fee, the package and the return.
 

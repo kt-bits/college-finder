@@ -1,4 +1,4 @@
-/* College finder engine. No page code here, so the tests can run it on its own. */
+/* RankReach engine. No page code here, so the tests can run it on its own. */
 (function (root) {
   'use strict';
   const NE = ['Arunachal Pradesh', 'Assam', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Sikkim', 'Tripura'];
