@@ -11,7 +11,7 @@
   let toastT; const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2400); };
 
   /* ---------- The hill road ---------- */
-  const { SIDE, limbs, stride, TREE, pull, ride } = window.FINDER_WALK;
+  const { SIDE: BUS, WHEEL, TREE, pull, ride } = window.FINDER_BUS;
   const WIDE = { w: 1440, h: 820, R: 26, k: 1, road: 'M-420 762C-200 764 60 766 300 756S820 742 1220 748C1376 746 1378 600 1236 594C1120 590 1010 606 900 598C758 586 760 450 896 442C1010 434 1120 452 1236 440C1372 426 1370 296 1240 292C1150 290 1090 302 1014 292C914 276 930 186 1024 172C1110 160 1190 172 1262 122C1300 94 1316 60 1318 20',
     far: 'M-2600 700C-2200 640 -1800 740 -1400 700S-760 760 -420 720C-260 640 -140 650 20 690S260 650 420 700C500 730 600 700 700 720L700 830L-2600 830Z', hill: 'M500 830C560 720 662 660 706 520C748 410 790 330 858 262C912 210 920 140 1010 96C1080 62 1150 92 1210 66C1290 34 1380 96 1420 190C1460 290 1560 420 1640 480L1640 830Z',
     stones: [[150, 762], [420, 752], [690, 746], [955, 745], [1190, 748], [1140, 592], [915, 600], [960, 438], [1190, 443], [1095, 296]], font: 15.5, trees: [[40, 690, .9], [296, 676, .75], [1396, 700, 1.2], [802, 690, .8], [1366, 560, .8], [800, 380, .8], [1290, 220, .8], [1396, 400, .9], [1120, 142, .7]] };
@@ -20,51 +20,51 @@
     stones: [[96, 399], [232, 395], [262, 293], [118, 295], [128, 193], [262, 196], [250, 94]], font: 13, trees: [[384, 190, .5], [28, 360, .6], [384, 360, .6], [330, 58, .5]] };
   /* One road, three exams. A rank runs down as you climb and a BITSAT score runs up. from and to are the ends of the road. */
   const EXAM = {
-    main: { label: 'JEE Main rank', from: 130000, to: 400, value: 45000, lead: 'Every building is a real college with the last rank it took in 2026. Type your rank, or drag the student.', small: 'Computer Science outside the IITs, General seats, for students from other states.', said: (n, all, v) => n ? `At rank ${num(v)}, <b>${n} of ${all}</b> JoSAA colleges were still open.` : `At rank ${num(v)}, all ${all} JoSAA colleges had closed for Computer Science. Other branches and state counsellings go much further, so carry on.` },
-    adv: { label: 'JEE Advanced rank', from: 13000, to: 30, value: 5000, lead: 'Every building is an IIT with the last rank it took in 2026. Type your rank, or drag the student.', small: 'Computer Science, General seats.', said: (n, all, v) => n ? `At rank ${num(v)}, <b>${n} of ${all}</b> IITs were still open.` : `At rank ${num(v)}, all ${all} IITs had closed for Computer Science. Many other IIT branches go further, so carry on.` },
-    BITSAT: { label: 'BITSAT score, out of 390', from: 196, to: 330, value: 265, lead: 'Every building is a BITS branch with the lowest score it took in 2026. Type your score, or drag the student.', small: 'B.E. branches at BITS Pilani, Goa and Hyderabad.', said: (n, all, v) => n ? `With ${num(v)}, <b>${n} of ${all}</b> BITS branches were still open.` : `With ${num(v)}, every BITS engineering branch had closed. Add your other exams on the next page.` } };
+    main: { label: 'JEE Main rank', from: 130000, to: 400, value: 45000, lead: 'Every building is a real college with the last rank it took in 2026. Type your rank, or drag the bus.', small: 'Computer Science outside the IITs, General seats, for students from other states.', said: (n, all, v) => n ? `At rank ${num(v)}, <b>${n} of ${all}</b> JoSAA colleges were still open.` : `At rank ${num(v)}, all ${all} JoSAA colleges had closed for Computer Science. Other branches and state counsellings go much further, so carry on.` },
+    adv: { label: 'JEE Advanced rank', from: 13000, to: 30, value: 5000, lead: 'Every building is an IIT with the last rank it took in 2026. Type your rank, or drag the bus.', small: 'Computer Science, General seats.', said: (n, all, v) => n ? `At rank ${num(v)}, <b>${n} of ${all}</b> IITs were still open.` : `At rank ${num(v)}, all ${all} IITs had closed for Computer Science. Many other IIT branches go further, so carry on.` },
+    BITSAT: { label: 'BITSAT score, out of 390', from: 196, to: 330, value: 265, lead: 'Every building is a BITS branch with the lowest score it took in 2026. Type your score, or drag the bus.', small: 'B.E. branches at BITS Pilani, Goa and Hyderabad.', said: (n, all, v) => n ? `With ${num(v)}, <b>${n} of ${all}</b> BITS branches were still open.` : `With ${num(v)}, every BITS engineering branch had closed. Add your other exams on the next page.` } };
   let road = null, exam = 'main'; const value = { main: 45000, adv: 5000, BITSAT: 265 };
   function buildRoad(box, tall) {
     const c = tall ? TALL : WIDE, R = H.roads[exam], X = EXAM[exam], scale = v => R.low ? Math.log(v) : -v, back = v => R.low ? Math.exp(v) : -v, st = R.stones.filter((_, i) => !c.skip?.includes(i)), sw = 58 * c.k * (tall ? 1.08 : 1), sh = 47 * c.k * (tall ? 1.05 : 1);
-    box.innerHTML = `<svg viewBox="0 0 ${c.w} ${c.h}" preserveAspectRatio="${tall ? 'xMidYMid' : 'xMaxYMax'} meet" role="group" aria-label="A hill road with a building for each college. The student stands at your result.">
+    box.innerHTML = `<svg viewBox="0 0 ${c.w} ${c.h}" preserveAspectRatio="${tall ? 'xMidYMid' : 'xMaxYMax'} meet" role="group" aria-label="A hill road with a building for each college. The bus stands at your result.">
       <defs><mask id="rv" maskUnits="userSpaceOnUse" x="-500" y="-60" width="2300" height="960"><path d="${c.road}" fill="none" stroke="#fff" stroke-width="${c.R + 8}" class="reveal"/></mask><clipPath id="over"><path d="${c.hill}"/><rect x="-500" y="${c.h * .3}" width="2300" height="900"/></clipPath></defs>
       ${c.far ? `<path class="far" d="${c.far}"/>` : ''}<path class="hill" d="${c.hill}"/>${c.trees.map(t => TREE(...t)).join('')}
       ${c.far ? ['edge', 'tar', 'dash'].map((k, i) => `<path class="${k}" d="M-2600 762H-416"${i < 2 ? ` stroke-width="${c.R + 4 - i * 4}"` : ''}/>`).join('') : ''}
-      <g clip-path="url(#over)"><g mask="url(#rv)"><path class="edge" d="${c.road}" stroke-width="${c.R + 4}"/><path class="tar" d="${c.road}" stroke-width="${c.R}"/><path class="dash" d="${c.road}"/></g></g>
+      <g clip-path="url(#over)"><g mask="url(#rv)"><path class="edge climb" d="${c.road}" stroke-width="${c.R + 4}"/><path class="tar" d="${c.road}" stroke-width="${c.R}"/><path class="dash" d="${c.road}"/></g></g>
       <g class="stones">${st.map(([n, r], i) => { const [x, y] = c.stones[i], a = sw / 2; return `<g transform="translate(${x} ${y - c.R / 2 - 1})"><g class="st" data-r="${r}"><g class="hop"><path class="flag" d="M0 ${-sh}v${-10 * c.k}h${10 * c.k}l${-3 * c.k} ${3 * c.k} ${3 * c.k} ${3 * c.k}H0"/><path class="body" d="M${-a} 0V${-sh * .54}H${a}V0z"/><path class="cap" d="M${-a - 5 * c.k} ${-sh * .54}L0 ${-sh}L${a + 5 * c.k} ${-sh * .54}z"/><path class="body" d="M${-a - 5 * c.k} 0h${sw + 10 * c.k}"/><text class="n" y="${-sh * .5 + (tall ? 12 : 17)}" font-size="${tall ? 12.5 : 16.5}">${num(r)}</text></g><text y="${-sh - 14 * c.k}" font-size="${c.font}">${esc(n)}</text></g></g>`; }).join('')}</g>
-      <g class="kid" role="slider" tabindex="0" aria-label="Your result. Drag along the road or use the arrow keys." aria-valuemin="1" aria-valuemax="100000"><g class="turn"><rect x="-52" y="-66" width="104" height="80" fill="transparent"/><g class="bob">${SIDE}</g></g></g></svg>`;
-    const svg = $('svg', box), path = $('.edge', svg), L = path.getTotalLength(), N = 900, pts = Array.from({ length: N + 1 }, (_, i) => { const p = path.getPointAtLength(L * i / N); return [p.x, p.y]; });
+      <g class="bus" role="slider" tabindex="0" aria-label="Your result. Drag along the road or use the arrow keys." aria-valuemin="1" aria-valuemax="100000"><g class="turn"><rect x="-52" y="-66" width="104" height="80" fill="transparent"/><g class="bob">${BUS}</g>${WHEEL(-22)}${WHEEL(22)}</g></g></svg>`;
+    const svg = $('svg', box), path = $('.climb', svg), L = path.getTotalLength(), N = 900, pts = Array.from({ length: N + 1 }, (_, i) => { const p = path.getPointAtLength(L * i / N); return [p.x, p.y]; });
     /* Each milestone pins its own rank to its place on the road. Between two of them the rank runs evenly on a log scale. */
     let from = 0; const pin = c.stones.map(([x, y]) => { let b = from, d = 1e9; for (let i = from; i <= N; i++) { const e = Math.hypot(pts[i][0] - x, pts[i][1] - y); if (e < d) { d = e; b = i; } if (d < 14 && e > 90) break; } from = b; return b / N; });
     const start = pts.findIndex(p => p[0] > (tall ? 30 : 50)) / N, A = [[scale(X.from), start], ...st.map((s, i) => [scale(s[1]), pin[i]]), [scale(X.to), .955]];
     const toAt = r => { const v = scale(clamp(r, Math.min(X.from, X.to), Math.max(X.from, X.to))); let i = 1; while (i < A.length - 1 && v < A[i][0]) i++; const [a, x] = A[i - 1], [b, y] = A[i]; return x + (a - v) / (a - b) * (y - x); };
     const toRank = t => { let i = 1; while (i < A.length - 1 && t > A[i][1]) i++; const [a, x] = A[i - 1], [b, y] = A[i], r = back(a + clamp((t - x) / (y - x), 0, 1) * (b - a)), s = !R.low ? 1 : r > 20000 ? 500 : r > 5000 ? 100 : r > 1000 ? 50 : r > 200 ? 10 : 1; return Math.round(r / s) * s; };
-    const kid = $('.kid', svg), turn = $('.turn', svg), parts = limbs($('.kid', svg)), bob = $('.bob', svg), stones = $$('.st', svg), reveal = $('.reveal', svg);
+    const bus = $('.bus', svg), turn = $('.turn', svg), wheels = $$('.wh', svg), bob = $('.bob', svg), stones = $$('.st', svg), reveal = $('.reveal', svg);
     reveal.style.strokeDasharray = L; reveal.style.strokeDashoffset = L;
     const at = t => { const f = clamp(t, 0, 1) * N, i = Math.min(N - 1, Math.floor(f)), a = pts[i], b = pts[i + 1], g = pts[Math.max(0, i - 9)], h = pts[Math.min(N, i + 9)], dx = h[0] - g[0], dy = h[1] - g[1], l = Math.hypot(dx, dy) || 1; return { x: a[0] + (b[0] - a[0]) * (f - i), y: a[1] + (b[1] - a[1]) * (f - i), cx: dx / l, sy: dy / l }; };
-    let ph = 0, amp = 0, now = start, goal = start, raf = 0, last = 0, drag = false, onmove = null;
+    let now = start, goal = start, raf = 0, last = 0, drag = false, onmove = null;
     function place(t) {
       const p = at(t), face = Math.abs(p.cx) < .22 ? .22 * (Math.sign(p.cx) || 1) : p.cx, tilt = Math.asin(clamp(p.sy * Math.abs(p.cx), -.35, .35)) * 57.3 * (p.cx < 0 ? -1 : 1);
-      kid.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + 5 * c.k).toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${(c.k * 1.3).toFixed(3)})`); turn.setAttribute('transform', `scale(${face.toFixed(3)} 1)`);          // the student turns through the bend instead of flipping
-      stride(parts, ph, amp);
+      bus.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + 5 * c.k).toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${(c.k * 1.12).toFixed(3)})`); turn.setAttribute('transform', `scale(${face.toFixed(3)} 1)`);          // the bus turns through the bend instead of flipping
+      const spin = t * L / 7.5 * 57.3 / c.k; wheels.forEach(w => w.setAttribute('transform', `rotate(${(spin % 360).toFixed(0)})`));
       stones.forEach((s, i) => s.classList.toggle('on', t >= pin[i] - .002));
     }
     function tick(ms) {
       const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; const d = goal - now, v = clamp(d * (drag ? 22 : 3.4), drag ? -4 : -.62, drag ? 4 : .62); now += Math.abs(d) < .0006 ? d : v * dt;
-      ph += Math.min(.42, Math.abs(v * dt * L) / (9 * c.k)); amp += ((Math.abs(goal - now) > .002 ? 1 : 0) - amp) * Math.min(1, dt * 11); bob.setAttribute('transform', `translate(0 ${(-Math.abs(Math.sin(ph)) * 2 * amp).toFixed(2)})`); place(now); onmove?.(now);
-      if (Math.abs(goal - now) > 1e-5 || amp > .02) raf = requestAnimationFrame(tick); else { raf = 0; amp = 0; place(now); bob.setAttribute('transform', ''); onmove?.(now, true); }
+      bob.setAttribute('transform', `translate(0 ${(Math.sin(ms / 46) * Math.min(1.1, Math.abs(v) * 5)).toFixed(2)})`); place(now); onmove?.(now);
+      if (Math.abs(goal - now) > 1e-5) raf = requestAnimationFrame(tick); else { raf = 0; bob.setAttribute('transform', ''); onmove?.(now, true); }
     }
     const drive = (t, jump) => { goal = clamp(t, start, .955); if (jump || STILL) { now = goal; place(now); onmove?.(now, true); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     const local = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    kid.addEventListener('pointerdown', e => { drag = true; api.touched = true; kid.setPointerCapture(e.pointerId); e.preventDefault(); kid.focus({ preventScroll: true }); });
-    kid.addEventListener('pointermove', e => {
+    bus.addEventListener('pointerdown', e => { drag = true; api.touched = true; bus.setPointerCapture(e.pointerId); e.preventDefault(); bus.focus({ preventScroll: true }); });
+    bus.addEventListener('pointermove', e => {
       if (!drag) return; const p = local(e), mid = Math.round(goal * N); let b = mid, d = 1e9;
-      for (let i = Math.max(0, mid - 110); i <= Math.min(N, mid + 110); i++) { const q = Math.hypot(pts[i][0] - p.x, pts[i][1] - 18 * c.k - p.y); if (q < d) { d = q; b = i; } }          // only the stretch near the student, so it can't jump between levels
-      drive(b / N); setRank(toRank(goal), 'kid');
+      for (let i = Math.max(0, mid - 110); i <= Math.min(N, mid + 110); i++) { const q = Math.hypot(pts[i][0] - p.x, pts[i][1] - 18 * c.k - p.y); if (q < d) { d = q; b = i; } }          // only the stretch near the bus, so it can't jump between levels
+      drive(b / N); setRank(toRank(goal), 'bus');
     });
-    const drop = () => { drag = false; }; kid.addEventListener('pointerup', drop); kid.addEventListener('pointercancel', drop);
-    kid.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!s) return; e.preventDefault(); api.touched = true; drive(goal + s * .008); setRank(toRank(goal), 'kid'); });
-    const api = { toAt, toRank, drive, touched: false, kid, set onmove(f) { onmove = f; }, off() { cancelAnimationFrame(raf); },
+    const drop = () => { drag = false; }; bus.addEventListener('pointerup', drop); bus.addEventListener('pointercancel', drop);
+    bus.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!s) return; e.preventDefault(); api.touched = true; drive(goal + s * .008); setRank(toRank(goal), 'bus'); });
+    const api = { toAt, toRank, drive, touched: false, bus, set onmove(f) { onmove = f; }, off() { cancelAnimationFrame(raf); },
       intro(r) {
         if (STILL) { reveal.style.strokeDashoffset = 0; stones.forEach(s => s.classList.add('in')); drive(toAt(r), true); return; }
         reveal.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1500, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' });
@@ -73,16 +73,16 @@
       } };
     place(start); return api;
   }
-  function told(r) { const R = H.roads[exam], n = R.all.filter(c => R.low ? c >= r : c <= r).length; $('#passed').innerHTML = r ? EXAM[exam].said(n, R.all.length, r) : 'Type a number to start walking.'; }
+  function told(r) { const R = H.roads[exam], n = R.all.filter(c => R.low ? c >= r : c <= r).length; $('#passed').innerHTML = r ? EXAM[exam].said(n, R.all.length, r) : 'Type a number to start the bus.'; }
   function setRank(r, by) {
     value[exam] = r; told(r); if (by !== 'type') $('#rank').value = r ? num(r) : '';
-    if (by !== 'kid' && r) road?.drive(road.toAt(r)); road?.kid.setAttribute('aria-valuenow', r); road?.kid.setAttribute('aria-valuetext', EXAM[exam].label + ' ' + num(r));
+    if (by !== 'bus' && r) road?.drive(road.toAt(r)); road?.bus.setAttribute('aria-valuenow', r); road?.bus.setAttribute('aria-valuetext', EXAM[exam].label + ' ' + num(r));
   }
   let isTall = null;
   function fitRoad(first) {
     const tall = innerWidth <= 640; if (tall === isTall && !first) return; isTall = tall; road?.off(); road = buildRoad($('#scene'), tall);
     if (!first) { $$('.st').forEach(s => s.classList.add('in')); $('.reveal').style.strokeDashoffset = 0; road.touched = true; road.drive(road.toAt(value[exam] || EXAM[exam].value), true); return; }
-    /* On the way in, the number in the box counts along with the student. */
+    /* On the way in, the number in the box counts along with the bus. */
     let live = true; road.onmove = (t, done) => { if (live && !road.touched && document.activeElement !== $('#rank')) { const r = done ? value[exam] : road.toRank(t); $('#rank').value = num(r); told(r); } if (done) live = false; };
     if (STILL) $('#rank').value = num(value[exam]); road.intro(value[exam]);
   }
@@ -179,8 +179,8 @@
       f: () => { const a = [...COMMON, ...wish.branches.filter(b => !COMMON.includes(b))], b = H.branches.filter(x => !a.includes(x)), chip = g => { const n = wish.branches.indexOf(g); return `<button type="button" class="chip" data-b="${esc(g)}" aria-pressed="${n >= 0}">${n >= 0 ? n + 1 + '. ' : ''}${esc(g)}</button>`; }; return `<div class="chips">${(moreBranch ? a.concat(b) : a).map(chip).join('')}</div><div class="chips"><button type="button" class="chip" data-b="" aria-pressed="${!wish.branches.length}">Not sure, show every branch</button>${moreBranch ? '' : '<button type="button" class="link" id="mb">More branches</button>'}</div>`; }, ok: () => '' },
     { h: 'How much can you pay a year?', p: 'This is the college fee only. Hostel and food cost extra.',
       f: () => `<div class="opts" role="radiogroup" aria-label="Yearly fee">${[[0, 'No limit'], [100000, 'Up to ₹1 lakh'], [150000, 'Up to ₹1.5 lakh'], [250000, 'Up to ₹2.5 lakh'], [400000, 'Up to ₹4 lakh']].map(([v, t]) => `<label class="opt"><input type="radio" name="budget" value="${v}"${+wish.budget === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`, ok: () => '' }];
-  $('#trip').innerHTML = `<path class="r1" d="M8 52H592"/><path class="r2" d="M8 52H592"/><path class="r3" d="M8 52H592"/>${STEPS.map((_, i) => `<g class="ms" transform="translate(${70 + i * 125} 43)"><path d="M-11 0V-14a11 9 0 0 1 22 0V0z"/><text y="-4">${i + 1}</text></g>`).join('')}<g class="kid" style="transform:translate(20px,55px) scale(.62)">${SIDE}</g>`;
-  function trip(x) { const k = $('#trip .kid'); k.style.transform = `translate(${x}px,55px) scale(.62)`; k.classList.add('go'); clearTimeout(trip.t); trip.t = setTimeout(() => k.classList.remove('go'), 700); $('#trip').setAttribute('aria-label', `Question ${step + 1} of ${STEPS.length}`); $$('#trip .ms').forEach((m, i) => m.classList.toggle('on', i <= step)); }
+  $('#trip').innerHTML = `<path class="r1" d="M8 52H592"/><path class="r2" d="M8 52H592"/><path class="r3" d="M8 52H592"/>${STEPS.map((_, i) => `<g class="ms" transform="translate(${70 + i * 125} 43)"><path d="M-11 0V-14a11 9 0 0 1 22 0V0z"/><text y="-4">${i + 1}</text></g>`).join('')}<g class="bus" style="transform:translate(20px,55px) scale(.5)">${BUS}${WHEEL(-22)}${WHEEL(22)}</g>`;
+  function trip(x) { $('#trip .bus').style.transform = `translate(${x}px,55px) scale(.5)`; $('#trip').setAttribute('aria-label', `Question ${step + 1} of ${STEPS.length}`); $$('#trip .ms').forEach((m, i) => m.classList.toggle('on', i <= step)); }
   function drawStep(dir = 0) {
     const s = STEPS[step], e = $('#step'), hold = !dir && document.activeElement?.id; e.innerHTML = `<h1 tabindex="-1">${s.h}</h1><p class="hint">${s.p}</p>${s.f()}`; $('#oops').textContent = ''; $('#next').textContent = step === STEPS.length - 1 ? 'Show my colleges' : 'Next'; trip(30 + step * 125);
     if (dir) { if (!STILL) e.animate([{ transform: `translateX(${dir * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' }); scrollTo(0, 0); $('h1', e).focus({ preventScroll: true }); } else if (hold) document.getElementById(hold)?.focus();
@@ -467,20 +467,20 @@
     glide(box, () => { box.innerHTML = seq.map((i, n) => { const x = SAM.ours[i], s = n < hit ? 'shut' : n === hit ? 'got' : 'idle'; return `<li class="sm ${s}" data-key="${i}">${stoneNo(n + 1)}<div><b>${esc(short(x.inst))}</b><span>${esc(x.prog.replace(/ \(.*/, ''))}. Last rank ${num(x.close)}</span></div><i>${s === 'shut' ? 'Closed, so it moves on' : s === 'got' ? 'Seat given' : 'Never reached'}</i></li>`; }).join(''); });
     const g = SAM.ours[seq[hit]]; $('#samgot').innerHTML = `<b>${esc(short(g.inst))}</b><span>Package ${g.kind === 'est' ? `₹${Math.round(g.lo / 1e5)} to ${Math.round(g.hi / 1e5)} lakh, our estimate` : lk(g.pay)}. ROI in 5 years: ${g.kind === 'est' ? 'about ' : ''}${lk(g.gain)}.</span>`; $$('#order button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
   }
-  /* The student unloads the five milestones into the list as it goes by. A little later the list turns itself into our order, once. */
+  /* The bus unloads the five milestones into the list as it goes by. A little later the list turns itself into our order, once. */
   let samTouched = false, unloaded = STILL; $('#order').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.m; samTouched = true; drawSample(); } });
   $('#cost').textContent = FREE ? 'It is free.' : 'The first three choices are free.';
   $('#samwho').textContent = `One real example. ${SAM.who}. JEE Main rank ${num(SAM.rank)}, ${SAM.where}, on the ${SAM.year} cutoffs. How much the order changes depends on the rank.`; drawSample(); if (!STILL) $('.demo').classList.add('wait');
-  function unload(kid) {
+  function unload(bus) {
     unloaded = true; const demo = $('.demo'), rows = $$('#sam .sm'); rows.forEach(e => e.classList.add('wait')); demo.classList.remove('wait'); $('#samgot').classList.add('wait');
     rows.forEach((li, i) => setTimeout(() => {
-      const st = $('.ms1', li), r = st.getBoundingClientRect(), b = kid.where(), dx = b.x - r.left - r.width / 2, dy = b.y - r.top - r.height / 2; li.classList.remove('wait'); kid.hop();
+      const st = $('.ms1', li), r = st.getBoundingClientRect(), b = bus.where(), dx = b.x - r.left - r.width / 2, dy = b.y - r.top - r.height / 2; li.classList.remove('wait'); bus.hop();
       st.animate([{ transform: `translate(${dx}px,${dy}px) scale(.45) rotate(-24deg)`, easing: 'cubic-bezier(.2,.5,.6,1)' }, { transform: `translate(${dx * .55}px,${Math.min(dy, 0) - 46}px) scale(.8) rotate(10deg)`, offset: .34, easing: 'cubic-bezier(.5,0,.95,.7)' }, { transform: 'none', offset: .76, easing: 'ease-out' }, { transform: 'translateY(-9px)', offset: .87, easing: 'ease-in' }, { transform: 'none' }], { duration: 860 });
       [...li.children].slice(1).forEach(e => e.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 600, fill: 'backwards', easing: 'ease-out' }));
     }, i * 170));
     setTimeout(() => { $('#samgot').classList.remove('wait'); }, 1650); setTimeout(() => { if (!samTouched) { mode = 'ours'; drawSample(); } }, 3900);
   }
-  ride($('#v-home'), kid => { if (!unloaded && kid.across) { const t = $('#sam').getBoundingClientRect().top; if (t < innerHeight * .8 && !$('#v-home').hidden) unload(kid); } });
+  ride($('#v-home'), bus => { if (!unloaded && bus.across) { const t = $('#sam').getBoundingClientRect().top; if (t < innerHeight * .8 && !$('#v-home').hidden) unload(bus); } });
   /* On the list pages the milestones drop into place, one after another. */
   const land = () => { if (!STILL) $$('#full .ix, #full .pl, #full .steps>li, #mine .lr, #full .buy').forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(-46px)', easing: 'cubic-bezier(.4,0,.9,.6)' }, { opacity: 1, transform: 'none', offset: .62, easing: 'ease-out' }, { transform: 'translateY(-7px)', offset: .8, easing: 'ease-in' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 330 + Math.min(i, 11) * 70, fill: 'backwards' })); };
 
@@ -494,7 +494,7 @@
     if (v !== 'v-college') $('#one').innerHTML = '';
     if (v === 'v-find') { step = 0; drawStep(1); } else if (v === 'v-college') drawCollege(sub); else if (v === 'v-results') drawResults(); else if (v === 'v-plans') { if (!moved) top0(); drawPlans(sub).then(land); } else drawList().then(land);
   }
-  /* Every change of page is pulled in by the student. A jump inside the home page only scrolls. */
+  /* Every change of page is pulled in by the bus. A jump inside the home page only scrolls. */
   const spot = () => { const [a, b] = location.hash.slice(1).split('/'), i = ['find', 'results', 'college', 'plans', 'list'].indexOf(a); return i < 0 ? 0 : a === 'plans' && b ? b === 'order' ? 4.8 : 4.5 : i + 1; }; let was = spot();
   const turn = () => { const n = spot(), w = was; was = n; if (n === w && n !== 4.5) go(); else pull(go, n < w); };
   for (const k of Object.keys(EXAM)) if (read(me[k])) value[k] = read(me[k]); pickExam('main'); addEventListener('hashchange', turn); go();

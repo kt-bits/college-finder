@@ -348,7 +348,7 @@
     ({ BEST: () => drawBest(p), RESULTS: () => drawResults(p), EXAMS: drawExams, COLLEGES: drawColleges, RULES: drawRules, LIST: () => drawList(p), TRUST: trust }[tab] || (() => { tab = 'BEST'; draw(); }))();
     if (had && document.activeElement?.id !== had) { const e = document.getElementById(had); if (e) { e.focus({ preventScroll: true }); if (at != null && e.type === 'search') e.setSelectionRange(at, at); } }
   }
-  const ride = window.FINDER_WALK.pull, $$t = () => [...document.querySelectorAll('.tabs button')].map(x => x.dataset.tab);
+  const ride = window.FINDER_BUS.pull, $$t = () => [...document.querySelectorAll('.tabs button')].map(x => x.dataset.tab);
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'change' || b.id === 'done') { open = !open; draw(); if (b.id === 'done') scrollTo(0, 0); else if (open) $('#cat').focus({ preventScroll: true }); }
