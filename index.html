@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Finder: see which engineering colleges your rank can reach</title>
+<meta name="description" content="Type your JEE or state exam rank and see the engineering colleges you can get, with your chance at each one.">
+<meta name="theme-color" content="#0a6b3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23121a16' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M7 15h18v12H7z' fill='%23fff'/%3E%3Cpath d='M3 15 16 5l13 10z' fill='%23ffc61a'/%3E%3Cpath d='M3 27.5h26M16 27v-7' fill='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="b" d="M7 15h18v12H7z"/><path class="c" d="M3.5 15 16 5.5 28.5 15z"/><path class="b" d="M3.5 27.5h25M16 27.5v-7"/></svg>College Finder</a>
+  <nav aria-label="Main"><a href="#chance" class="wide">How it works</a><a href="#proof" class="wide">How often it's right</a><a href="#college"><span class="wide">Check a college</span><span class="slim">Search</span></a><a href="#plans">Full lists</a><a href="#list">My list <b id="count"></b></a></nav>
+</header>
+
+<main id="v-home" class="view">
+  <section class="hero" id="home">
+    <div class="say">
+      <h1>Which colleges can your rank reach?</h1>
+      <p class="lead" id="lead">Every building is a real college with the last rank it took in 2026. Type your rank, or drag the student.</p>
+      <div class="exams" id="exams" role="group" aria-label="Exam"><button type="button" data-exam="main" aria-pressed="true">JEE Main</button><button type="button" data-exam="adv" aria-pressed="false">JEE Advanced</button><button type="button" data-exam="BITSAT" aria-pressed="false">BITSAT</button></div>
+      <form id="go" class="ask">
+        <label for="rank">JEE Main rank</label>
+        <div class="line"><input id="rank" inputmode="numeric" autocomplete="off" value="1,00,000" aria-describedby="passed"><button class="sign">Best at your rank</button></div>
+      </form>
+      <p class="down"><a href="#seat">For the full list, scroll down<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a><a href="#college">Check one college</a></p>
+      <p id="passed" class="passed" aria-live="polite"></p>
+      <p class="small"><span id="road-note">Computer Science outside the IITs, General seats, for students from other states.</span> <a href="#find">I took a state exam</a></p>
+    </div>
+    <div id="scene" class="scene"></div>
+  </section>
+
+  <section class="orders" id="seat">
+    <div class="words">
+      <h2>The order you fill in decides your seat</h2>
+      <p>A counselling reads your list from the top and stops at the first seat your rank can reach. Put a safe college first, and the better one below it is never looked at.</p>
+      <p>We make the complete list for each counselling you can join, with your chance, the fee, the package and the ROI beside every choice. <span id="cost"></span></p>
+      <p style="margin-top:26px"><a class="sign" id="tolists" href="#plans" style="display:inline-block;text-decoration:none">See my full lists</a></p>
+    </div>
+    <div class="demo">
+      <div class="two" id="order" role="group" aria-label="Order of the list"><button type="button" data-m="safe">Safest first</button><button type="button" data-m="ours">Our order</button></div>
+      <ol id="sam" class="sam"></ol>
+      <p class="samgot" id="samgot" aria-live="polite"></p>
+      <p class="small" id="samwho"></p>
+    </div>
+  </section>
+
+  <section class="chance" id="chance">
+    <div class="words">
+      <h2>One seat, and how its chance is worked out</h2>
+      <p>This is <b>Information Technology at HBTU Kanpur</b>, for a General student from Uttar Pradesh. The black dots are the last rank it took each year.</p>
+      <p>The fifty small dots are ways 2027 could go. They come from how far seats like this one have moved from one year to the next. If a dot is on your side of the line, you get in.</p>
+      <label class="slide">Your rank <output id="crank"></output><input type="range" id="cr" min="0" max="1000" aria-label="Your rank for this seat"></label>
+      <p class="verdict"><b id="cpc"></b> <span id="cword"></span></p>
+    </div>
+    <div id="cplot" class="plot"></div>
+  </section>
+
+  <section class="proof" id="proof">
+    <div class="board">
+      <div class="bhead"><h2>We hid past years and tried to predict them</h2>
+      <label>Counselling <select id="which"></select></label></div>
+      <p id="pwhat"></p>
+      <div id="bars"></div>
+      <p class="fine">"Happened" means the seat was still within reach of that rank in the last round. 2027 may come out a little less exact, because one setting was chosen while looking at these same years.</p>
+    </div>
+  </section>
+
+  <section class="from" id="sources">
+    <div class="words">
+      <h2><span id="records"></span> cutoffs from <span id="ncover"></span> counsellings</h2>
+      <p>Each yellow milestone is a year we have. Where there are too few years to test, the site says "rough" or shows only the old cutoffs.</p>
+      <p>These are the official closing ranks. For JoSAA and CSAB, we compared all 18 tables we use with the official sites on 24 December 2026. All 1,45,830 rows agreed. Several state files came from copies that other people collected on GitHub.</p>
+      <h3>Where a second copy of a state file existed, we compared them</h3>
+      <table class="cmp"><tbody>
+        <tr><th>West Bengal 2026</th><td>982 of 982 seats the same</td></tr>
+        <tr><th>Maharashtra 2025</th><td>99.6% of 36,102</td></tr>
+        <tr><th>Tamil Nadu 2025</th><td>99.5% of 3,167</td></tr>
+        <tr><th>Karnataka 2025</th><td>89% of 2,115. Names were shortened, so some pairs are wrong matches</td></tr>
+      </tbody></table>
+      <p>No cutoffs yet for the state counsellings of Rajasthan, Uttarakhand, Goa and Tripura.</p>
+    </div>
+    <div class="grid"><div id="cover"></div><button type="button" class="plain" id="allcover"></button></div>
+    <p class="halt"><a class="sign" id="stop" href="#find">Best at your rank</a></p>
+  </section>
+</main>
+
+<main id="v-find" class="view" hidden>
+  <div class="trip"><svg id="trip" viewBox="0 0 600 64" role="img"></svg></div>
+  <form id="q" autocomplete="off" novalidate><div id="step"></div>
+    <p id="oops" class="oops" role="alert"></p>
+    <div class="nav"><button type="button" class="plain" id="back">Back</button><button class="sign" id="next">Next</button></div></form>
+</main>
+
+<main id="v-results" class="view" hidden>
+  <div id="res"></div>
+</main>
+
+<main id="v-college" class="view" hidden>
+  <div id="one"></div>
+</main>
+
+<main id="v-plans" class="view" hidden>
+  <div id="full"></div>
+  <div id="bar" class="sticky" hidden></div>
+</main>
+
+<main id="v-list" class="view" hidden>
+  <div id="mine"></div>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h2>College Finder</h2><p>Built by Kartikay Tripathi.</p><p>Email: <a class="mail" href="mailto:kartikay1806@gmail.com">kartikay1806@gmail.com</a></p></div>
+    <div><h3>On this site</h3><a href="#find">Best at your rank</a><a href="#college">Check one college</a><a href="#plans">Complete choice lists</a><a href="#proof">How often it's right</a><a href="#sources">Where the cutoffs come from</a><a href="tools.html#EXAMS">Every exam and its 2027 dates</a><a href="tools.html#COLLEGES">Every engineering college</a><a href="tools.html#RULES">Fee help and special cases</a><a href="tools.html">All tools</a></div>
+    <div><h3>Official sites</h3><a href="https://josaa.nic.in/" rel="noopener" target="_blank">JoSAA counselling</a><a href="https://csab.nic.in/" rel="noopener" target="_blank">CSAB special rounds</a><a href="https://jeemain.nta.nic.in/" rel="noopener" target="_blank">JEE Main</a><a href="https://jeeadv.ac.in/" rel="noopener" target="_blank">JEE Advanced</a></div>
+  </div>
+  <p class="legal">College Finder is independent. It is not linked to JoSAA, NTA or any state counselling. A chance is not a promise, so check the official site before you lock a choice. Your answers stay in this browser. They leave it only if you email them to us.<span class="counted" hidden> We count visits with Umami, without cookies and without your answers.</span> Data last updated <span id="made"></span>.</p>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="walk.js"></script><script src="home.js"></script><script src="plans.js"></script><script src="sample.js"></script><script src="count.js"></script><script src="site.js"></script>
+</body>
+</html>

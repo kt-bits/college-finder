@@ -1,0 +1,47 @@
+/* The look comes from Indian hill roads: highway-sign green, milestone yellow, and lettering drawn for road signs (Overpass). */
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Overpass;src:url(fonts/rupee.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+:root{--ink:#121a16;--sign:#0a6b3d;--stone:#ffc61a;--paper:#fff;--soft:#55615a;--hill:#e9f0eb;--rule:#c9d4cd;--pad:clamp(18px,5vw,72px);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Overpass,"Noto Sans",system-ui,sans-serif;font-feature-settings:"tnum"}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(42px,min(5.6vw,9.4vh),84px)}h2{font-size:clamp(30px,3.6vw,50px)}h3{font-size:19px;font-weight:700;line-height:1.3}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--stone);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+[hidden]{display:none!important}
+.small,.fine{font-size:15px;color:var(--soft)}
+/* A button is a road sign: green, with the thin white line set in from its edge. */
+.sign{border:0;border-radius:9px;background:var(--sign);color:#fff;font-weight:700;font-size:20px;line-height:1.1;padding:20px 26px 17px;position:relative;transition:background .15s}
+.sign::after{content:"";position:absolute;inset:4px;border:1.5px solid #fff;border-radius:6px;pointer-events:none}
+.sign:hover{background:#07532f}.sign:active{transform:translateY(1px)}.sign:disabled{opacity:.5;cursor:default}
+.plain{background:none;border:1.5px solid var(--ink);border-radius:9px;padding:12px 18px 10px;font-weight:600}.plain:hover{background:var(--hill)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+input:not([type=range]):not([type=checkbox]),select{border:1.5px solid var(--ink);border-radius:9px;background:#fff;padding:13px 14px 11px;min-width:0}
+select{padding-right:34px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23121a16' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--sign);margin:0;flex:none}
+input[type=range]{appearance:none;width:100%;height:36px;background:none;margin:0;display:block;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border:2px solid var(--ink);border-radius:7px;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--ink) 8px 18px) center/100% 1.5px no-repeat #fff}
+input[type=range]::-moz-range-track{height:8px;border:2px solid var(--ink);border-radius:7px;background:#fff}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:32px;margin-top:-12px;border:2px solid var(--ink);border-radius:13px 13px 3px 3px;background:linear-gradient(var(--stone) 45%,#fff 45%)}
+input[type=range]::-moz-range-thumb{width:22px;height:28px;border:2px solid var(--ink);border-radius:13px 13px 3px 3px;background:linear-gradient(var(--stone) 45%,#fff 45%)}
+
+.top{height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand svg{width:30px;height:30px;margin-top:-5px}.brand .b{fill:#fff;stroke:var(--ink);stroke-width:2.4}.brand .c{fill:var(--stone);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.top nav{display:flex;gap:30px;font-weight:600;font-size:17px}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+#count:not(:empty){display:inline-block;min-width:24px;padding:3px 6px 0;border-radius:12px;background:var(--stone);text-align:center;font-size:15px;line-height:21px}
+
+.ch{display:block;border-radius:8px;padding:9px 10px 6px;text-align:center;font-weight:800;line-height:1.15;border:2px solid var(--ink)}.ch small{display:block;font-weight:600;font-size:14.5px}.ch.safe{background:var(--sign);border-color:var(--sign);color:#fff}.ch.likely{background:var(--stone)}.ch.reach{background:#fff}.ch.unknown{background:#fff;border-style:dashed;font-weight:700;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chip{border:1.5px solid var(--ink);background:#fff;border-radius:9px;padding:13px 16px 10px;font-weight:600;line-height:1.2}.chip:hover{background:var(--hill)}.chip[aria-pressed=true]{background:var(--stone);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;border-radius:9px;padding:13px 20px 10px;font-weight:600;transition:transform .3s,visibility .3s;visibility:hidden;z-index:9;max-width:92vw}.toast.on{visibility:visible;transform:translate(-50%,0)}
+footer{border-top:2px solid var(--ink);padding:48px var(--pad) 36px;font-size:16.5px}.cols{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:36px}footer h2{font-size:26px}footer .cols p{margin-top:8px}footer .cols a{display:block;width:fit-content;margin-top:8px}footer .cols a.mail{display:inline;margin:0}.legal{margin-top:34px;max-width:64em;color:var(--soft);font-size:15px}.legal span{white-space:nowrap}
+.kid .g{fill:var(--sign)}.kid .w{fill:#fff}.kid .l{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.kid .y{fill:var(--stone)}.kid .k{fill:var(--ink)}
+/* The student that pulls in the next page (walk.js) */
+#tow{position:fixed;inset:0;z-index:50;pointer-events:none;view-transition-name:tow}#tow.back .in{transform:scaleX(-1)}#tow .in{position:absolute;inset:0}#tow i{position:absolute;display:block}#tow .edge1{left:-2px;top:0;bottom:0;width:4px;background:var(--ink)}#tow .way{left:0;width:calc(100vw + 260px);bottom:9vh;height:26px;border-block:2.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 52%,transparent 0) 0 50%/23px 2px repeat-x,#fff}#tow .rope{stroke:var(--ink);stroke-width:1.6;fill:none}#tow{--w:clamp(92px,9.5vw,132px)}#tow svg{position:absolute;left:calc(var(--w)*.35);bottom:calc(9vh + 8px - var(--w)*.0667);width:var(--w);overflow:visible}#tow .sheet{left:0;top:0;bottom:0;width:calc(100vw + 260px);background:#fff}
+.kid .sleeve{stroke:var(--sign);stroke-width:4.5}.kid.go .leg.a,.kid.go .arm.b{animation:step .24s ease-in-out infinite alternate}.kid.go .leg.b,.kid.go .arm.a{animation:step .24s ease-in-out infinite alternate-reverse}@keyframes step{from{transform:rotate(-31deg)}to{transform:rotate(31deg)}}
+.towing::view-transition-old(root),.towing::view-transition-new(root){animation:none;mix-blend-mode:normal}.towing::view-transition-new(root){clip-path:inset(0 var(--cut) 0 0)}.backward::view-transition-new(root){clip-path:inset(0 0 0 var(--cut))}.towing::view-transition-new(tow){animation:none}.towing::view-transition-group(tow){animation:none;transform:translateX(var(--kid))!important}
+.slim{display:none}.top nav a{white-space:nowrap}
+@media (max-width:640px){.top nav{gap:12px;font-size:15px}.brand{font-size:17px;gap:7px}.brand svg{width:26px;height:26px}}
+@media (max-width:900px){body{font-size:17px}.wide{display:none}.slim{display:inline}.top{height:60px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

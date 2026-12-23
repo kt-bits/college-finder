@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All tools | College Finder</title>
+<meta name="theme-color" content="#0a6b3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23121a16' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M7 15h18v12H7z' fill='%23fff'/%3E%3Cpath d='M3 15 16 5l13 10z' fill='%23ffc61a'/%3E%3Cpath d='M3 27.5h26M16 27v-7' fill='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="b" d="M7 15h18v12H7z"/><path class="c" d="M3.5 15 16 5.5 28.5 15z"/><path class="b" d="M3.5 27.5h25M16 27.5v-7"/></svg>College Finder</a>
+  <nav aria-label="Main"><a href="index.html#find">Best at your rank</a></nav>
+</header>
+<nav class="tabs" role="tablist" aria-label="All tools">
+  <button role="tab" data-tab="BEST">Best for you</button><button role="tab" data-tab="RESULTS">All results</button><button role="tab" data-tab="LIST">My lists <span id="count"></span></button><button role="tab" data-tab="EXAMS">Exams</button><button role="tab" data-tab="COLLEGES">Colleges</button><button role="tab" data-tab="RULES">Fee help</button><button role="tab" data-tab="TRUST">How sure is this?</button>
+</nav>
+<main>
+  <h1 id="title"></h1><p id="lead" class="lead"></p>
+  <section id="you" class="you"><p id="youis"></p><button type="button" class="plain" id="change" aria-expanded="false" aria-controls="me">Change</button></section>
+  <form id="me" class="form" autocomplete="off" hidden>
+    <div class="part"><h2>You</h2><div class="fields">
+      <label><span>Category (central list)</span><select id="cat"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
+      <label><span>Gender</span><select id="sex"><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></label>
+      <label><span>State of your Class 12 school</span><select id="home"></select></label>
+      <label><span>State your family lives in</span><select id="lives"></select></label>
+      <label><span>Home district</span><select id="district"></select></label>
+      <label><span>Family income a year</span><select id="income"><option value="">Not given</option><option value="a">Under ₹1 lakh</option><option value="b">₹1 to 5 lakh</option><option value="c">₹5 to 8 lakh</option><option value="d">Above ₹8 lakh</option></select></label>
+      <label><span>Class 12 marks (%)</span><input id="pct" inputmode="decimal"></label>
+      <label><span>Class 12 year</span><select id="passed"><option>2027</option><option>2026</option><option>2025</option><option value="2024">2024 or earlier</option></select></label></div>
+      <details><summary>Top 20 percentile, disability, age</summary><div class="fields">
+        <label class="tick"><input type="checkbox" id="top20"> I am in my board's top 20 percentile</label>
+        <label class="tick"><input type="checkbox" id="pwd"> Disability certificate of 40% or more</label>
+        <label class="tick"><input type="checkbox" id="iitBefore"> I have already joined an IIT or IISc once</label>
+        <label><span>Date of birth</span><input id="born" type="date"></label>
+        <label class="pwdrank"><span>JEE Main, common PwD rank</span><input id="mainPwd" inputmode="numeric"></label><label class="pwdrank"><span>JEE Main, category PwD rank</span><input id="mainCatPwd" inputmode="numeric"></label>
+        <label class="pwdrank"><span>JEE Advanced, common PwD rank</span><input id="advPwd" inputmode="numeric"></label><label class="pwdrank"><span>JEE Advanced, category PwD rank</span><input id="advCatPwd" inputmode="numeric"></label></div></details></div>
+    <div class="part"><h2>Your exams</h2><p class="note">Fill in the ones you took. An expected score works too. Your JEE Main rank also covers UP, Haryana, Delhi, IPU, MP, Odisha, Chandigarh and part of West Bengal.</p>
+      <div class="fields"><label><span>JEE Main common rank</span><input id="main" inputmode="numeric"></label><label class="catrank"><span>JEE Main category rank</span><input id="mainCat" inputmode="numeric"></label><label><span>JEE Advanced common rank</span><input id="adv" inputmode="numeric"></label><label class="catrank"><span>JEE Advanced category rank</span><input id="advCat" inputmode="numeric"></label><label><span>BITSAT score out of 390</span><input id="BITSAT" inputmode="numeric"></label><label><span>IISER test (IAT) rank</span><input id="IAT" inputmode="numeric"></label><label><span>CUET marks out of 750, for ICAR</span><input id="ICAR" inputmode="decimal"></label><label data-st="Karnataka"><span>KCET rank</span><small>Karnataka</small><input id="KCET" inputmode="numeric"></label><label data-st="West Bengal"><span>WBJEE rank</span><small>West Bengal</small><input id="WBJEE" inputmode="numeric"></label><label data-st="Maharashtra"><span>MHT CET percentile</span><small>Maharashtra</small><input id="MHTCET" inputmode="decimal"></label><label data-st="Tamil Nadu"><span>TNEA rank</span><small>Tamil Nadu</small><input id="TNEA" inputmode="numeric"></label><label data-st="Tamil Nadu"><span>or TNEA mark out of 200</span><small>Tamil Nadu</small><input id="TNEAm" inputmode="decimal"></label><label data-st="Kerala"><span>KEAM rank</span><small>Kerala</small><input id="KEAM" inputmode="numeric"></label><label data-st="Andhra Pradesh"><span>AP EAPCET rank</span><small>Andhra Pradesh</small><input id="APEAPCET" inputmode="numeric"></label><label data-st="Telangana"><span>TG EAPCET rank</span><small>Telangana</small><input id="TGEAPCET" inputmode="numeric"></label><label data-st="Gujarat"><span>ACPC merit rank</span><small>Gujarat</small><input id="ACPC" inputmode="numeric"></label><label data-st="Bihar"><span>UGEAC rank</span><small>Bihar</small><input id="UGEAC" inputmode="numeric"></label><label data-st="Bihar" class="catrank"><span>UGEAC category rank</span><small>Bihar</small><input id="UGEACc" inputmode="numeric"></label><label data-st="Bihar"><span>BCECE rank</span><small>Bihar</small><input id="BCECE" inputmode="numeric"></label><label data-st="Bihar" class="catrank"><span>BCECE category rank</span><small>Bihar</small><input id="BCECEc" inputmode="numeric"></label><label data-st="Jammu and Kashmir"><span>JKCET rank</span><small>Jammu and Kashmir</small><input id="JKCET" inputmode="numeric"></label><label data-st="Jharkhand"><span>JCECEB merit list number</span><small>Jharkhand</small><input id="JCECEB" inputmode="numeric"></label><label data-st="Chhattisgarh"><span>CG PET state rank</span><small>Chhattisgarh</small><input id="CGDTE" inputmode="numeric"></label><label data-st="Himachal Pradesh"><span>HPCET marks out of 600</span><small>Himachal Pradesh</small><input id="HPTU" inputmode="decimal"></label><label data-st="Punjab"><span>IKGPTU merit list number</span><small>Punjab</small><input id="PUNJAB" inputmode="numeric"></label><label data-st="Assam"><span>Assam CEE rank</span><small>Assam</small><input id="ASSAM" inputmode="numeric"></label><label data-st="Puducherry"><span>CENTAC mark out of 100</span><small>Puducherry</small><input id="CENTAC" inputmode="decimal"></label></div><button type="button" class="link" id="allstates">Show every state exam</button></div>
+    <div class="acts"><button type="button" class="sign" id="done">Done</button><button type="button" id="clear" class="link">Clear everything</button></div>
+  </form>
+  <details id="wish" class="wish"><summary><span><b>What you want</b><span id="wants"></span></span></summary><div class="in">
+      <div><h3>Branches, in your order</h3><div id="w-branches" class="chips"></div></div>
+      <div class="fields">
+        <label><span>Most you can pay a year</span><input id="w-budget" inputmode="numeric" placeholder="No limit"></label>
+        <label><span>How far from home</span><select id="w-far"><option value="">Anywhere</option><option value="300">Within 300 km</option><option value="600">Within 600 km</option><option value="1000">Within 1,000 km</option><option value="state">Only in my state</option></select></label>
+        <label><span>Show</span><select id="w-floor"><option value="0.85">Safe only</option><option value="0.4">Safe and good chances</option><option value="0.15">15% chance or more</option><option value="0.05">Harder ones too</option></select></label>
+      </div>
+      <div><h3>How much each thing matters</h3><div class="weights">
+        <label><span>Branch<output></output></span><input type="range" min="0" max="5" id="w-branch"></label>
+        <label><span>Package<output></output></span><input type="range" min="0" max="5" id="w-jobs"></label>
+        <label><span>College standing<output></output></span><input type="range" min="0" max="5" id="w-stand"></label>
+        <label><span>ROI<output></output></span><input type="range" min="0" max="5" id="w-back"></label>
+        <label><span>Low fee<output></output></span><input type="range" min="0" max="5" id="w-cost"></label>
+        <label><span>Close to home<output></output></span><input type="range" min="0" max="5" id="w-home"></label>
+      </div></div>
+      <div class="ticks">
+        <label class="tick"><input type="checkbox" id="w-others"> Also show branches I didn't pick</label>
+        <label class="tick"><input type="checkbox" id="w-degrees"> Include 5-year and science degrees</label>
+        <label class="tick"><input type="checkbox" id="w-known"> Hide colleges whose fee isn't on file</label>
+      </div></div>
+  </details>
+  <div id="picks" class="picks" role="group" aria-label="Counselling"></div>
+  <div id="notes" aria-live="polite"></div>
+  <section id="filters" class="filters"><div class="fields">
+    <label><span>Search</span><input id="q" type="search" placeholder="College or branch"></label>
+    <label><span>Branch</span><select id="fb"></select></label>
+    <label><span>Chance at least</span><select id="fc"><option value="0.05">5%</option><option value="0.4" selected>40%</option><option value="0.85">85%</option><option value="0">Any</option></select></label>
+    <label id="lo"><span>Order</span><select id="fo"><option value="want">Hardest to get first</option><option value="chance">Best chance first</option><option value="pay">Highest pay first</option><option value="fee">Lowest fee first</option><option value="inst">College name</option></select></label></div>
+    <details><summary>More filters</summary><div class="fields">
+    <label><span>Fee at most, a year</span><select id="ff"><option value="0">Any</option><option value="50000">₹50,000</option><option value="100000">₹1 lakh</option><option value="150000">₹1.5 lakh</option><option value="250000">₹2.5 lakh</option><option value="400000">₹4 lakh</option></select></label>
+    <label id="ls"><span>State</span><select id="fs"></select></label>
+    <label id="lk"><span>Type</span><select id="fk"></select></label>
+    <label><span>Degree</span><select id="fd"><option value="4">4 years, B.Tech</option><option value="">Any degree</option><option value="5">5 years</option><option value="S">Science degrees</option></select></label></div></details>
+  </section>
+  <p id="sum" class="sum" aria-live="polite"></p>
+  <div id="out"></div>
+</main>
+<footer>
+  <div class="cols">
+    <div><h2>College Finder</h2><p>Built by Kartikay Tripathi.</p><p>Email: <a class="mail" href="mailto:kartikay1806@gmail.com">kartikay1806@gmail.com</a></p></div>
+    <div><h3>On this site</h3><a href="index.html#find">Best at your rank</a><a href="index.html#college">Check one college</a><a href="index.html#plans">Complete choice lists</a><a href="index.html#proof">How often it's right</a><a href="index.html#sources">Where the cutoffs come from</a><a href="#EXAMS">Every exam and its 2027 dates</a><a href="#COLLEGES">Every engineering college</a><a href="#RULES">Fee help and special cases</a></div>
+    <div><h3>Official sites</h3><a href="https://josaa.nic.in/" rel="noopener" target="_blank">JoSAA counselling</a><a href="https://csab.nic.in/" rel="noopener" target="_blank">CSAB special rounds</a><a href="https://jeemain.nta.nic.in/" rel="noopener" target="_blank">JEE Main</a><a href="https://jeeadv.ac.in/" rel="noopener" target="_blank">JEE Advanced</a></div>
+  </div>
+  <p class="legal">College Finder is independent. It is not linked to JoSAA, NTA or any state counselling. A chance is not a promise, so check the official site before you lock a choice. Your answers stay in this browser. They leave it only if you email them to us.<span class="counted" hidden> We count visits with Umami, without cookies and without your answers.</span> Data last updated <span id="made"></span>.</p>
+</footer>
+<script src="walk.js"></script><script src="plans.js"></script><script src="count.js"></script><script src="data.js"></script><script src="directory.js"></script><script src="money.js"></script><script src="rank.js"></script><script src="places.js"></script><script src="engine.js"></script><script src="choose.js"></script><script src="page.js"></script>
+</body>
+</html>
