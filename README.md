@@ -1,8 +1,14 @@
-# RankReach
+# RankReach college predictor
 
-The site is at https://rankreach.pages.dev
+**https://rankreach.pages.dev**
 
-Shows which engineering colleges in India a student's rank can reach, with the chance at each seat, the fee, the package and the return.
+RankReach is a free college predictor for engineering admissions in India. Type a JEE Main, JEE Advanced, BITSAT or state exam rank, and it shows the colleges that rank can reach, with the chance at each seat, the last cutoff, the fee, the package and the return.
+
+- [Predictors by exam](https://rankreach.pages.dev/predictor/), such as [JEE Main](https://rankreach.pages.dev/predictor/jee-main), [BITSAT](https://rankreach.pages.dev/predictor/bitsat), [KCET](https://rankreach.pages.dev/predictor/kcet) and [MHT CET](https://rankreach.pages.dev/predictor/mht-cet)
+- [Cutoffs by college](https://rankreach.pages.dev/cutoff/)
+- [Colleges by state](https://rankreach.pages.dev/colleges/)
+- [Exam dates for 2027](https://rankreach.pages.dev/exam-dates-2027)
+- [About RankReach](https://rankreach.pages.dev/about)
 
 Everything runs in the browser. Ranks and answers are not sent anywhere.
 
