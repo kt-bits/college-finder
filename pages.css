@@ -1,8 +1,8 @@
-/* The plain cutoff pages in cutoff/ and rank/. Colours, buttons and lettering come from base.css. */
+/* The plain pages: cutoff/, rank/, predictor/, colleges/, rules/ and the guides. Colours, buttons and lettering come from base.css. */
 main{padding:104px var(--pad) 80px;max-width:1180px}
 .crumb{min-height:1.5em;font-size:16.5px;color:var(--soft)}
 h1{font-size:clamp(34px,4.8vw,64px);margin-top:6px;max-width:16em}
-h2{font-size:clamp(25px,2.7vw,37px);margin-top:58px}h3{margin-top:22px}
+h2{font-size:clamp(25px,2.7vw,37px);margin-top:58px}
 main p{max-width:40em;margin-top:12px}.lead{font-size:21px;line-height:1.42}.small{color:var(--soft);font-size:16.5px;margin-top:8px}
 main .go{margin-top:26px}
 .wrap{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;font-size:17px;line-height:1.35}
@@ -13,4 +13,14 @@ th:first-child{text-align:left;padding-left:0;white-space:normal;min-width:190px
 .money td{text-align:left;white-space:normal}.money th:first-child{min-width:0}
 .links{display:flex;flex-wrap:wrap;gap:9px;max-width:none}.links a{border-radius:22px;background:var(--mist);padding:11px 17px 6px;text-decoration:none;font-weight:600}.links a:hover{background:var(--sky)}
 @media (max-width:860px){main{padding-top:72px}.lead{font-size:19px}}
-@media (max-width:640px){th,td{padding-left:18px;font-size:16px}th:first-child{min-width:140px}h2{margin-top:44px}}
+@media (max-width:640px){th,td{padding-left:14px;font-size:16px}thead th{white-space:normal}th:first-child{min-width:130px}h2{margin-top:44px}.names th:first-child{min-width:98px}.names td:nth-child(2),.wide2 td:nth-child(3){min-width:92px}.names th,.names td{padding-left:12px;font-size:15.5px}.names th:first-child{padding-left:0}}
+/* The rank box, one wide field and pairs below it */
+.ask{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}.wide,.end{grid-column:1/-1}.f.big input{font-size:27px;height:38px;letter-spacing:-.02em}main .ask .go{margin:8px 0 0}.end .small{margin-top:12px}.bad{color:var(--bad)}.res3{margin:8px 0 0;font-size:21px}.ask ::placeholder{color:var(--ph);font-weight:400;opacity:1}.go.b{background:var(--mist);color:var(--ink)}.go.b:hover{background:var(--hover)}
+/* A question on the left, its answer on the right */
+.qa{margin-top:14px;max-width:980px}.qa>div{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:8px 30px;padding:14px 0 10px;border-bottom:1px solid var(--line)}.qa dt{font-weight:600;line-height:1.35}.qa dd{max-width:42em}
+/* How much a rank opens, as a bar with its number */
+.ladder{width:100%;max-width:1000px}.ladder th:first-child{min-width:0;white-space:nowrap}.ladder .b{width:270px;min-width:170px;text-align:left}.ladder thead th{text-align:left}.ladder i{display:inline-block;height:12px;border-radius:6px;background:var(--fill);width:calc((100% - 52px)*var(--w));vertical-align:-1px}.ladder .l i{background:var(--bar)}.ladder b{display:inline-block;margin-left:8px;font-weight:600}.ladder td:last-child{text-align:left;white-space:normal;min-width:180px}
+.text th{text-align:left}.text td{text-align:left;white-space:normal;min-width:150px;max-width:34em}.text th:first-child{min-width:150px}.last td:last-child,.last th:last-child{text-align:left}
+.by{border-bottom:1px solid var(--line);max-width:860px}.by summary{cursor:pointer;padding:14px 0 9px;font-weight:600;list-style:none;display:flex;justify-content:space-between}.by summary::-webkit-details-marker{display:none}.by summary span{color:var(--soft);font-weight:500}.by summary:hover{color:var(--blue)}.by[open]{padding-bottom:22px}.by table{width:100%}.by .wrap{margin-top:4px}.by i{font-style:normal;font-weight:400;color:var(--soft)}h2+.by,.small+.by{margin-top:16px;border-top:1px solid var(--line)}
+.eg{color:var(--soft)}main h3{max-width:30em;margin-top:30px}main h3+p{margin-top:5px}h3+p+.eg{margin-top:5px}.steps{list-style:decimal;padding-left:1.3em;max-width:40em;margin-top:14px}.steps li{margin-top:7px;padding-left:4px}
+@media (max-width:640px){.ask{gap:7px}.qa>div{grid-template-columns:1fr;gap:2px}.ladder .b{min-width:0;width:auto}.ladder i{display:none}.ladder b{margin:0}.ladder thead th{white-space:normal}.ladder td:last-child{min-width:104px}.f.big input{font-size:23px;height:32px}.text,.text tbody,.text tr,.text th:first-child,.text td{display:block;min-width:0;max-width:none;border:0;padding:0}.text thead{display:none}.text tr{border-bottom:1px solid var(--line);padding:13px 0 9px}.text td{margin-top:3px}.text td::before{content:attr(data-h)": ";color:var(--soft)}}
