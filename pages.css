@@ -1,16 +1,16 @@
 /* The plain cutoff pages in cutoff/ and rank/. Colours, buttons and lettering come from base.css. */
-main{padding:0 var(--pad) 72px;max-width:1180px}
-.crumb{min-height:1.5em;font-size:16px;color:var(--soft);margin-top:14px}
-h1{font-size:clamp(34px,5vw,60px);margin-top:6px;max-width:18em}
-h2{font-size:clamp(25px,3vw,36px);margin-top:56px}h3{margin-top:22px}
-main p{max-width:42em;margin-top:12px}.lead{font-size:1.2em;line-height:1.45}.small{margin-top:8px}
-.go{margin-top:26px}.go .sign{display:inline-block;text-decoration:none}
+main{padding:104px var(--pad) 80px;max-width:1180px}
+.crumb{min-height:1.5em;font-size:16.5px;color:var(--soft)}
+h1{font-size:clamp(34px,4.8vw,64px);margin-top:6px;max-width:16em}
+h2{font-size:clamp(25px,2.7vw,37px);margin-top:58px}h3{margin-top:22px}
+main p{max-width:40em;margin-top:12px}.lead{font-size:21px;line-height:1.42}.small{color:var(--soft);font-size:16.5px;margin-top:8px}
+main .go{margin-top:26px}
 .wrap{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;font-size:17px;line-height:1.35}
-th,td{text-align:right;padding:11px 0 8px 26px;border-bottom:1.5px solid var(--rule);vertical-align:top;white-space:nowrap}
-th:first-child{text-align:left;padding-left:0;white-space:normal;min-width:190px;max-width:26em}tbody th{font-weight:600}thead th{border-bottom:2px solid var(--ink);vertical-align:bottom}
+th,td{text-align:right;padding:11px 0 7px 26px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap;font-feature-settings:"tnum"}
+th:first-child{text-align:left;padding-left:0;white-space:normal;min-width:190px;max-width:26em}tbody th{font-weight:600}thead th{vertical-align:bottom;font-weight:500;color:var(--soft)}
 .names td:nth-child(2),.names th:nth-child(2),.wide2 td:nth-child(3),.wide2 th:nth-child(3){text-align:left}
 .names td:nth-child(2),.wide2 td:nth-child(3){white-space:normal;min-width:150px}.names th:first-child{min-width:110px}
 .money td{text-align:left;white-space:normal}.money th:first-child{min-width:0}
-.links{display:flex;flex-wrap:wrap;gap:10px;max-width:none}.links a{border:1.5px solid var(--ink);border-radius:9px;padding:9px 14px 6px;text-decoration:none;font-weight:600}.links a:hover{background:var(--hill)}
-footer .legal:first-child{margin-top:0}.legal+.legal{margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:9px;max-width:none}.links a{border-radius:22px;background:var(--mist);padding:11px 17px 6px;text-decoration:none;font-weight:600}.links a:hover{background:var(--sky)}
+@media (max-width:860px){main{padding-top:72px}.lead{font-size:19px}}
 @media (max-width:640px){th,td{padding-left:18px;font-size:16px}th:first-child{min-width:140px}h2{margin-top:44px}}

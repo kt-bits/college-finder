@@ -21,6 +21,6 @@ Many state files were first collected by other people. Thanks to:
 
 If you own one of these and want it changed or removed, please write to the address above.
 
-The font is Overpass, under the SIL Open Font License.
+The font is Anek Latin by Ek Type, under the SIL Open Font License. The outline of India is from Natural Earth, India's point of view, in the public domain. The 3D map uses three.js (MIT).
 
 A chance is not a promise. Check the official site before you lock a choice.

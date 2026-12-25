@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const D = window.FINDER_DATA, G = window.FINDER_DIR, E = window.Engine, M = window.FINDER_MORE = window.FINDER_MORE || {}, C = window.FINDER_MONEY || { pay: {}, avg: { WBJEE: {} }, link: {}, fee: {}, covers: [], src: [], rule: {} }, X = window.Chooser, RANK = window.FINDER_RANK, PLACES = window.FINDER_PLACES, $ = s => document.querySelector(s);
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = s => String(s ?? '').replace(/\x92/g, "'").replace(/\u00e2 /g, ' ').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
   const JEE = ['main', 'mainCat', 'adv', 'advCat', 'mainPwd', 'mainCatPwd', 'advPwd', 'advCatPwd'], OWN = ['BITSAT', 'IAT', 'ICAR', 'KCET', 'WBJEE', 'MHTCET', 'TNEA', 'TNEAm', 'KEAM', 'APEAPCET', 'TGEAPCET', 'ACPC', 'CENTAC', 'UGEAC', 'UGEACc', 'BCECE', 'BCECEc', 'JKCET', 'CGDTE', 'JCECEB', 'HPTU', 'PUNJAB', 'ASSAM'];
   const FIELDS = [...JEE, ...OWN, 'cat', 'sex', 'home', 'lives', 'pct', 'passed', 'top20', 'pwd', 'born', 'iitBefore', 'district', 'income'];
@@ -344,20 +344,21 @@
     const p = me(), had = document.activeElement?.id, at = document.activeElement?.selectionStart; store.set('tab3', tab); store.set('pick', pick); document.body.dataset.tab = tab; showYou(p);
     document.querySelectorAll('.catrank').forEach(e => e.style.display = p.cat === 'GEN' ? 'none' : ''); document.querySelectorAll('.pwdrank').forEach(e => e.style.display = p.pwd ? '' : 'none');
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); { const n = $('.tabs'), a = $('.tabs [aria-selected=true]'); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
-    $('#count').textContent = list.length ? `(${list.length})` : ''; $('#filters').style.display = $('#picks').style.display = tab === 'RESULTS' ? '' : 'none'; $('#wish').hidden = tab !== 'BEST'; $('#sum').textContent = ''; $('#notes').innerHTML = '';
+    for (const e of document.querySelectorAll('#count, .count')) e.textContent = list.length || ''; $('#filters').style.display = $('#picks').style.display = tab === 'RESULTS' ? '' : 'none'; $('#wish').hidden = tab !== 'BEST'; $('#sum').textContent = ''; $('#notes').innerHTML = '';
     ({ BEST: () => drawBest(p), RESULTS: () => drawResults(p), EXAMS: drawExams, COLLEGES: drawColleges, RULES: drawRules, LIST: () => drawList(p), TRUST: trust }[tab] || (() => { tab = 'BEST'; draw(); }))();
     if (had && document.activeElement?.id !== had) { const e = document.getElementById(had); if (e) { e.focus({ preventScroll: true }); if (at != null && e.type === 'search') e.setSelectionRange(at, at); } }
   }
-  const ride = window.FINDER_BUS.pull, $$t = () => [...document.querySelectorAll('.tabs button')].map(x => x.dataset.tab);
+  /* Changing the tool also slides its name into view, because the row of names is wider than a phone. */
+  const change = t => { tab = t; limit = shown = 60; bestLimit = 25; draw(); document.querySelector('.tabs [aria-selected=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); scrollTo({ top: 0, behavior: 'instant' }); };
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'change' || b.id === 'done') { open = !open; draw(); if (b.id === 'done') scrollTo(0, 0); else if (open) $('#cat').focus({ preventScroll: true }); }
     else if (b.id === 'allstates') { every = true; draw(); }
-    else if (b.dataset.tab) { const t = b.dataset.tab, all = $$t(); if (t === tab) return; ride(() => { tab = t; history.replaceState(null, '', '#' + tab); limit = shown = 60; bestLimit = 25; draw(); if (b.classList.contains('link')) scrollTo({ top: 0, behavior: 'instant' }); }, all.indexOf(t) < all.indexOf(tab)); }
+    else if (b.dataset.tab) { if (b.dataset.tab !== tab) { history.replaceState(null, '', '#' + b.dataset.tab); change(b.dataset.tab); } }
     else if (b.dataset.branch) { const g = b.dataset.branch, n = wish.branches.indexOf(g); n >= 0 ? wish.branches.splice(n, 1) : wish.branches.push(g); store.set('wish', wish); showWish(); bestLimit = 25; draw(); }
     else if (b.id === 'moreBest') { bestLimit += 25; draw(); }
     else if (b.dataset.pick) { if (b.dataset.go) tab = b.dataset.go; pick = b.dataset.pick; limit = 60; draw(); scrollTo(0, 0); }
-    else if (b.classList.contains('star')) { const id = b.dataset.id, o = results(b.dataset.from, me()).find(x => x.id === id); inList(id) ? list = list.filter(x => x.id !== id) : list.push({ id, tab: o.tab, inst: o.inst, prog: o.prog }); store.set('list2', list); const on = inList(id); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Saved' : 'Save'; $('#count').textContent = list.length ? `(${list.length})` : ''; }
+    else if (b.classList.contains('star')) { const id = b.dataset.id, o = results(b.dataset.from, me()).find(x => x.id === id); inList(id) ? list = list.filter(x => x.id !== id) : list.push({ id, tab: o.tab, inst: o.inst, prog: o.prog }); store.set('list2', list); const on = inList(id); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Saved' : 'Save'; for (const e of document.querySelectorAll('#count, .count')) e.textContent = list.length || ''; }
     else if (b.dataset.swap) { const i = +b.dataset.swap, j = +b.dataset.with; [list[i], list[j]] = [list[j], list[i]]; store.set('list2', list); draw(); }
     else if (b.dataset.del) { list = list.filter(x => x.id !== b.dataset.del); store.set('list2', list); draw(); }
     else if (b.id === 'moreRows') { limit += 60; draw(); }
@@ -375,6 +376,6 @@
     store.set('set', set); cache = {}; limit = 60; draw();
   });
   $('#out').addEventListener('input', e => { const k = e.target.dataset.ask; if (k) { (ask[tab] ||= {})[k] = e.target.value; shown = 60; later(); } });
-  addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== tab) ride(() => { tab = h; limit = shown = 60; draw(); scrollTo({ top: 0, behavior: 'instant' }); }); });
+  addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== tab) change(h); });
   draw();
 })();
